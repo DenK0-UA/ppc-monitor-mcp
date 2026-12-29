@@ -10,7 +10,7 @@ Run `node setup.js --help` for the command reference without starting setup. Thi
 
 ## PPC specialist skills
 
-[15 PPC workflows](docs/skills.md) cover audits, reporting, measurement, campaign optimization, bids, budgets, ads and client history. Each gateway offers the same guide. A connected assistant can request the matching workflow and a blank template without reading any accounts. Optional project installation supports local skill discovery.
+[15 PPC workflows](docs/skills.md) cover audits, reporting, measurement, campaign optimization, bids, budgets, ads and client history. Each skill includes official Google references and instructions to distinguish documented features from verified account data. Each gateway offers the same guide. A connected assistant can request the matching workflow and a blank template without reading any accounts. Optional project installation supports local skill discovery.
 
 **Connector-first rule.** For live account work the assistant should use only the authorized Google connectors. When access is missing, it should explain the gap and finish supported work without switching to a browser or an unrelated tool. The assistant's host controls what other tools are technically available.
 

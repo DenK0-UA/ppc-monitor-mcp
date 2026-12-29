@@ -20,3 +20,12 @@ Use the provided brief and requested language. For live account evidence use sea
 Separate RSA, PMax and extensions. Produce only requested blocks. Vary product, use case, evidence, objection and action. Each line must stand alone in different combinations. Avoid invented discounts, availability, superlatives, official affiliations, medical promises and unverifiable delivery terms. Use only verified destination URLs.
 
 Count characters including spaces for each asset. Common short headlines allow 30 characters, descriptions and PMax long headlines 90. Check field-specific and double-width rules before claiming compliance. Keep themes separate from copy and keyword targeting. Remove near duplicates and redundant combinations. Return text, length, asset type and any material claim needing confirmation. Publication requires a separate authorized step.
+
+## Evidence and official Google references
+
+For a live question, verify the exposed tool and input schema first. For uncertain Ads fields use metadata_get_resource_metadata. For other APIs use the same gateway's list_methods and describe_method with the actual version. Check GA4 compatibility for unusual combinations. Never invent a field, match, setting, limit or value. Distinguish an unavailable field from an observed zero.
+
+These links explain product rules. They do not establish connector support, account state or permission to browse. Do not open them automatically. If a rule is uncertain and external reference lookup is requested, consult the relevant official page and cite it. Otherwise label the rule unverified. Identify the source, dates and scope of material claims. If the evidence conflicts, explain the mismatch instead of picking a convenient number.
+
+- [Responsive search ads](https://support.google.com/google-ads/answer/7684791?hl=en)
+- [Performance Max asset requirements](https://developers.google.com/google-ads/api/docs/performance-max/asset-requirements)

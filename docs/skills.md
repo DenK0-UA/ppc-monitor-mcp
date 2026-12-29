@@ -2,6 +2,10 @@
 
 These are instructions for an assistant. All three gateways include them on startup and offer the same local guide. The daily monitor remains deterministic and does not need an AI model. No account data, browser access or additional Google permissions are needed to read a guide once connected.
 
+## Evidence and references
+
+Each workflow includes official Google references matched to the question. For example, [negative keyword rules](https://support.google.com/google-ads/answer/2453972?hl=en) explain matching, while only the account data can establish which converting terms might be blocked. Use the running server's metadata to verify available fields. A feature documented by Google may be unavailable in the connector or advertiser account. Links do not trigger automatic browsing.
+
 ## One question, one appropriate source
 
 Use the supplied brief for a writing-only task. For live Ads data choose the Ads connector, for site analytics choose GA4 and for offer status choose Merchant. Cross-service matching needs a reason and verified access. A narrow request does not trigger all fifteen workflows.

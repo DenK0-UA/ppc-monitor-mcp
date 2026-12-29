@@ -20,3 +20,13 @@ Use search_search and metadata_get_resource_metadata for supported campaign, ass
 Map each group's promise, landing page, creative coverage, search themes and audience signals to its intended products. Signals and themes guide delivery and do not guarantee targeting. For feed campaigns check included and excluded nodes including catch-all branches, language variants, feed labels and product status through gmc_products. Identify overlap without assuming cannibalization.
 
 Compare serving status and policy limits with actual delivery and mature outcomes. Avoid attributing group performance to a single asset rating or treating all spend as Shopping. Recommend one test per bottleneck with eligibility and revenue checks. Preserve intentional exclusions and distinguish supported campaign controls from unavailable ones.
+
+## Evidence and official Google references
+
+For a live question, verify the exposed tool and input schema first. For uncertain Ads fields use metadata_get_resource_metadata. For other APIs use the same gateway's list_methods and describe_method with the actual version. Check GA4 compatibility for unusual combinations. Never invent a field, match, setting, limit or value. Distinguish an unavailable field from an observed zero.
+
+These links explain product rules. They do not establish connector support, account state or permission to browse. Do not open them automatically. If a rule is uncertain and external reference lookup is requested, consult the relevant official page and cite it. Otherwise label the rule unverified. Identify the source, dates and scope of material claims. If the evidence conflicts, explain the mismatch instead of picking a convenient number.
+
+- [Performance Max](https://developers.google.com/google-ads/api/docs/performance-max/overview)
+- [Asset groups](https://developers.google.com/google-ads/api/docs/performance-max/asset-groups)
+- [Performance Max asset requirements](https://developers.google.com/google-ads/api/docs/performance-max/asset-requirements)

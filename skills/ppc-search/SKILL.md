@@ -20,3 +20,13 @@ Use search_search for campaign and ad group settings, keywords, search terms, re
 Trace high-cost query clusters to ad promises, eligible landing URLs and meaningful conversions. Use supplied landing evidence only. Check impression share lost to rank versus budget where available. Avoid treating CPC growth alone as evidence of a competitor move. Check conversion mix and change history.
 
 Return a prioritized set of intent gaps, protected converters, copy tests and exclusions for review. For negatives apply ppc-negative-keywords safeguards. Consolidate only where routing and measurement remain clear. Do not assume a match type should change because of one low-volume week.
+
+## Evidence and official Google references
+
+For a live question, verify the exposed tool and input schema first. For uncertain Ads fields use metadata_get_resource_metadata. For other APIs use the same gateway's list_methods and describe_method with the actual version. Check GA4 compatibility for unusual combinations. Never invent a field, match, setting, limit or value. Distinguish an unavailable field from an observed zero.
+
+These links explain product rules. They do not establish connector support, account state or permission to browse. Do not open them automatically. If a rule is uncertain and external reference lookup is requested, consult the relevant official page and cite it. Otherwise label the rule unverified. Identify the source, dates and scope of material claims. If the evidence conflicts, explain the mismatch instead of picking a convenient number.
+
+- [Search terms report](https://support.google.com/google-ads/answer/2472708?hl=en)
+- [GAQL query structure](https://developers.google.com/google-ads/api/docs/query/structure)
+- [Negative keyword match types](https://support.google.com/google-ads/answer/2453972?hl=en)

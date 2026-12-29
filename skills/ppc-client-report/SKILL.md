@@ -24,3 +24,13 @@ Use complete comparable periods, identify incomplete days and conversion lag. Ma
 Start with a one-sentence outcome. Give current, previous and change with dates, scope and units. Explain which campaigns contributed to the change. For ecommerce show paid revenue, purchases and ROAS. For lead generation use qualified leads and cost per qualified lead when available. For no conversions separate confirmed zero from inaccessible tracking and focus on delivery and funnel evidence.
 
 Summarize verified work from change history separately from recommendations. End with concrete next actions and the decision needed from the client, if any. Keep IDs and diagnostic noise out of client copy. Return a draft unless sending was expressly requested.
+
+## Evidence and official Google references
+
+For a live question, verify the exposed tool and input schema first. For uncertain Ads fields use metadata_get_resource_metadata. For other APIs use the same gateway's list_methods and describe_method with the actual version. Check GA4 compatibility for unusual combinations. Never invent a field, match, setting, limit or value. Distinguish an unavailable field from an observed zero.
+
+These links explain product rules. They do not establish connector support, account state or permission to browse. Do not open them automatically. If a rule is uncertain and external reference lookup is requested, consult the relevant official page and cite it. Otherwise label the rule unverified. Identify the source, dates and scope of material claims. If the evidence conflicts, explain the mismatch instead of picking a convenient number.
+
+- [GA4 dimensions and metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema)
+- [GA4 metric and dimension compatibility](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/checkCompatibility)
+- [Conversion delay](https://support.google.com/google-ads/answer/6239119?hl=en)
