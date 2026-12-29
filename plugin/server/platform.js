@@ -51,15 +51,7 @@ function launch(service) {
   if (service==="ads") {
     if (env.GOOGLE_ADS_ACCESS_MODE==="direct") delete env.GOOGLE_ADS_LOGIN_CUSTOMER_ID;
     else if (!/^\d{10}$/.test(env.GOOGLE_ADS_LOGIN_CUSTOMER_ID)) throw Error("Set manager ID or direct mode");
-    const tokenFile=path.join(configDir,"ads-token");
-    if (!env.GOOGLE_ADS_DEVELOPER_TOKEN && fs.existsSync(tokenFile))
-      env.GOOGLE_ADS_DEVELOPER_TOKEN=fs.readFileSync(tokenFile,"utf8").trim();
-    if (!env.GOOGLE_ADS_DEVELOPER_TOKEN && process.platform==="darwin") {
-      try {
-        env.GOOGLE_ADS_DEVELOPER_TOKEN=execFileSync("/usr/bin/security",["find-generic-password","-a",os.userInfo().username,"-s","codex.google-ads.developer-token","-w"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]}).trim();
-      } catch {}
-    }
-    if (!/^[A-Za-z0-9_-]{20,30}$/.test(env.GOOGLE_ADS_DEVELOPER_TOKEN||"")) throw Error("Missing or invalid Ads developer token");
+    adsToken(env);
   } else delete env.GOOGLE_ADS_DEVELOPER_TOKEN;
   const merchant=service==="merchant";
   require("./gateway").start(service,merchant?process.execPath:executable(service),
@@ -69,3 +61,16 @@ if (require.main===module) {
   try { launch(process.argv[2]); } catch(e) { console.error(e.message);process.exitCode=1; }
 }
 module.exports={configure,configDir,executable};
+
+function adsToken(env) {
+    const tokenFile=path.join(configDir,"ads-token");
+    if (!env.GOOGLE_ADS_DEVELOPER_TOKEN && fs.existsSync(tokenFile))
+      env.GOOGLE_ADS_DEVELOPER_TOKEN=fs.readFileSync(tokenFile,"utf8").trim();
+    if (!env.GOOGLE_ADS_DEVELOPER_TOKEN && process.platform==="darwin") {
+      try {
+        env.GOOGLE_ADS_DEVELOPER_TOKEN=execFileSync("/usr/bin/security",["find-generic-password","-a",os.userInfo().username,"-s","codex.google-ads.developer-token","-w"],{encoding:"utf8",stdio:["ignore","pipe","ignore"]}).trim();
+      } catch {}
+    }
+    if (!/^[A-Za-z0-9_-]{20,30}$/.test(env.GOOGLE_ADS_DEVELOPER_TOKEN||"")) throw Error("Missing or invalid Ads developer token");
+}
+module.exports.adsToken=adsToken;

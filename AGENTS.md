@@ -18,6 +18,10 @@ Explain in a few sentences that this is a local toolkit for Google Ads, GA4 and 
 
 Check the actual OS, shell, Node version, checkout path, available tools and existing setup when you have local access. Ask only for missing decisions, such as the MCP host, target client or Docker preference. If you cannot operate the machine, give commands for its shell and distinguish proposed steps from verified results.
 
+## Guided installation
+
+For a native combined setup, prefer [guided setup](README.md#guided-setup) and [Google access](docs/google.md). Explain the choices before starting. Run node doctor.js for local diagnostics. Use --live with an authorized client only. Let the user complete OAuth and select the intended accounts privately. Avoid showing the full discovery list in chat. For a specific host follow [host setup](docs/hosts.md). Generated snippets are not proof that a host loaded them.
+
 ## Setup and verification
 
 1. Use the [native](README.md#setup) or [Docker](README.md#docker) instructions. Inspect executable scripts before running them. Preserve existing settings, other MCP servers and schedules. A scheduled task uses a stable checkout path.

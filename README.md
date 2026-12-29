@@ -14,6 +14,30 @@ Copy this message into a chat with an assistant that can read GitHub repositorie
 
 A chat assistant that can only read links can explain the setup. Running commands requires access to your computer. For interactive queries your host must support local MCP servers over standard input and output.
 
+## Guided setup
+
+Use a stable checkout with Node.js 22.14+, Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). The wizard can install Python 3.12 through uv and the two pinned MCP dependencies in a private directory. Google project creation, token approval and browser consent require your participation.
+
+```sh
+git clone https://github.com/DenK0-UA/ppc-monitor-mcp.git
+cd ppc-monitor-mcp
+node setup.js
+```
+
+1. Follow [Google access from scratch](docs/google.md) to prepare a Cloud project, OAuth client and developer token. The wizard can reuse an authorized profile. Do not enter secrets into chat.
+2. Choose the client in the terminal. The wizard checks GA4 links and live Ads and Merchant access before offering to save a **one-time** client. It never registers a schedule.
+3. Run `node doctor.js` for local checks. Run `node doctor.js --live shop-a` to verify access for a saved client. Replace shop-a with your slug. A nonzero exit means a check failed.
+4. [Connect Codex, Claude Desktop, Claude Code or Cursor](docs/hosts.md), or run `node plugin/server/monitor.js shop-a` for a standalone report.
+
+| Resume one step | Effect |
+| --- | --- |
+| `node setup.js --install` | Install isolated Ads and GA4 dependencies and remember their paths |
+| `node setup.js --login` | Start an interactive Google login using a private gcloud profile |
+| `node setup.js --discover` | Choose a client using Google reads and confirm before saving |
+| `node setup.js --hosts` | Generate local JSON and TOML snippets without changing the host |
+
+The guided flow targets native combined reports. For Docker use the container instructions after preparing credentials on the host. For individual connectors and existing installations use the manual setup below.
+
 ## Choose a workflow
 
 | Goal | What you need |
@@ -36,6 +60,8 @@ Use interactive tools to inspect a closed purchase funnel, review referrals, run
 Ads and GA4 product data are matched by exact offer ID. Multiple language versions share one SKU. Session item revenue and attributed revenue use different scopes. Do not add them together. The combined report requires a direct GA4–Ads link and matching currencies. A missing match alone does not establish that a sale was lost.
 
 ## Setup
+
+Manual alternative to the wizard. Skip steps you already completed.
 
 Use Node.js 22.14+ for the offline tests. Native Ads and GA4 launchers also require Python 3.11+ and uv. Alternatively, skip to Docker. The native entry point uses Node directly. The older zsh wrappers remain available on macOS.
 

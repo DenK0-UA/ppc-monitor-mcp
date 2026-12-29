@@ -7,7 +7,7 @@ RUN uv tool install --python /usr/bin/python3 analytics-mcp==0.7.0 && \
 WORKDIR /app
 COPY plugin/server/ plugin/server/
 COPY tests/ tests/
-COPY schedule.js ./
+COPY schedule.js setup.js doctor.js ./
 ENV PPC_CONFIG_DIR=/config PPC_DATA_DIR=/data/state PPC_REPORTS_DIR=/data/reports GOOGLE_APPLICATION_CREDENTIALS=/config/adc.json TZ=Europe/Kyiv
 RUN mkdir -p /data && chown node:node /data
 USER node
