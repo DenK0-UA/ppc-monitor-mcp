@@ -1,0 +1,24 @@
+name: Platform tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.js
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ppc-monitor .
+      - run: docker run --rm ppc-monitor --test "tests/*.test.js"
+      - run: docker run --rm ppc-monitor -e "for(const s of ['ads','analytics'])console.log(require('./plugin/server/platform').executable(s))"

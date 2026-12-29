@@ -1,6 +1,9 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),crypto=require("node:crypto");
-const root=path.join(os.homedir(),"Library","Application Support","PPCMonitorMCP");
+const root=process.env.PPC_DATA_DIR || (process.platform==="darwin"
+ ? path.join(os.homedir(),"Library","Application Support","PPCMonitorMCP")
+ : process.platform==="win32" ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(),"AppData","Local"),"PPCMonitorMCP")
+ : path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(),".local","share"),"ppc-monitor-mcp"));
 function dir(name){const p=path.join(root,name);fs.mkdirSync(p,{recursive:true,mode:0o700});return p}
 function csv(rows){
  const keys=[...new Set(rows.flatMap(Object.keys))];

@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "ppc-ads": {"command": "/absolute/path/ppc-monitor-mcp/plugin/scripts/start-google-ads.sh"},
-    "ppc-ga4": {"command": "/absolute/path/ppc-monitor-mcp/plugin/scripts/start-google-analytics.sh"},
-    "ppc-merchant": {"command": "/absolute/path/ppc-monitor-mcp/plugin/scripts/start-google-merchant.sh"}
+    "ppc-ads": {"command":"node","args":["/absolute/path/ppc-monitor-mcp/plugin/server/platform.js","ads"]},
+    "ppc-ga4": {"command":"node","args":["/absolute/path/ppc-monitor-mcp/plugin/server/platform.js","analytics"]},
+    "ppc-merchant": {"command":"node","args":["/absolute/path/ppc-monitor-mcp/plugin/server/platform.js","merchant"]}
   }
 }

@@ -179,7 +179,7 @@ function start(service, command, args, dependencies = {}) {
       }
       case "prepare_change": return text(await changes.prepare(a));
       case "apply_change": {
-        if (require.main === module && process.env.PPC_ALLOW_WRITES !== "1") throw Error("Remote changes are disabled in this launcher");
+        if (!dependencies.transport && process.env.PPC_ALLOW_WRITES !== "1") throw Error("Remote changes are disabled in this launcher");
         const result = await changes.apply(a.plan_id, { requestId }); reads.cache.clear();
         return { ...text(result), ...(!["completed", "declined", "cancelled"].includes(result.state) ? { isError: true } : {}) };
       }

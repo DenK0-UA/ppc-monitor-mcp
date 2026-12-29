@@ -2,7 +2,7 @@
 const {spawn}=require("node:child_process"),path=require("node:path");
 function client(service){
   if(!["analytics","merchant","ads"].includes(service))throw Error("service");
-  const child=spawn(path.join(__dirname,"../scripts/start-google-"+service+".sh"),[],{stdio:["pipe","pipe","inherit"]});
+  const child=spawn(process.execPath,[path.join(__dirname,"platform.js"),service],{windowsHide:true,env:{...process.env,PPC_ALLOW_WRITES:"0"},stdio:["pipe","pipe","inherit"]});
   const pending=new Map();let seq=0,closed=false;
   function stop(){closed=true;for(const done of pending.values())done({error:{message:"MCP exited"}})}
   child.on("exit",stop);child.on("error",stop);child.stdin.on("error",stop);

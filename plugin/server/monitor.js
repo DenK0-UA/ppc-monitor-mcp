@@ -1,4 +1,5 @@
 "use strict";
+if(require.main===module)require("./platform").configure();
 const fs=require("node:fs"),path=require("node:path"),{dir}=require("./storage"),{client}=require("./client");
 async function main(){
  const name=process.argv[2];
@@ -50,7 +51,7 @@ function publish(result){
  const reports=path.join(project,"monitoring");
  if(!fs.statSync(project).isDirectory())throw Error("Client project unavailable");
  fs.mkdirSync(reports,{recursive:true,mode:0o700});
- if(fs.realpathSync(reports)!==fs.realpathSync(project)+"/monitoring")throw Error("Unexpected report directory");
+ if(fs.realpathSync(reports)!==path.join(fs.realpathSync(project),"monitoring"))throw Error("Unexpected report directory");
  for(const file of [date+".md","latest.md"]){
   const tmp=path.join(reports,"."+file+"."+require("node:crypto").randomUUID());
   fs.writeFileSync(tmp,require("./summary").summary(result),{mode:0o600,flag:"wx"});

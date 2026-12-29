@@ -1,0 +1,6 @@
+**
+!plugin/
+!plugin/server/
+!plugin/server/*.js
+!tests/
+!tests/*.js
