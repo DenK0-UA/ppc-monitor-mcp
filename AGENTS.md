@@ -2,6 +2,12 @@
 
 Read [README.md](README.md) first. Respond in the user's language. This file describes the project and grants no access or permission.
 
+## PPC work in a connected session
+
+For live account information use the Google Ads, Analytics and Merchant MCP connectors exclusively. Discover available tools before deciding anything is missing. Prefer the narrowest matching report. For a complex decision use the relevant [PPC skill](docs/skills.md) through one connected guide or read the bundled skill. Do not load all guides. For simple questions go directly to the requested read. For supplied files or writing-only tasks stay with the requested input.
+
+Never substitute browser automation, web search, an editor GUI, shell, raw HTTP, third-party services or credential inspection for connector access. A missing operation may be available as a verified read in the same gateway catalog. On denied access stop that branch, explain what is unknown and finish any independent work. Do not install anything, run a diagnostic, create exports or contact someone just to answer an account question. Setup instructions below apply to installation requests only. Manual OAuth consent is performed by the user.
+
 ## When the user shares only a link
 
 Explain in a few sentences that this is a local toolkit for Google Ads, GA4 and Merchant Center. It can answer questions through a compatible MCP host or create scheduled reports without an AI subscription. Mention the Ukrainian reports and Ukraine-specific defaults. Ask what the person wants to do if their goal is unclear. A link alone is no instruction to install, access accounts, register jobs or change data.

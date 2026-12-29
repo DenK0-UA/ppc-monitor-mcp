@@ -4,6 +4,12 @@ Check Google Ads, Google Analytics 4 (GA4) and Merchant Center from an AI assist
 
 **Before you start:** reports and confirmation prompts are in Ukrainian. Daily reports use the previous seven complete calendar days in Kyiv. Product checks default to Shopping ads in Ukraine. The automatic monitor reads Google data and writes local files. It sends no alerts.
 
+## PPC specialist skills
+
+[15 PPC workflows](docs/skills.md) cover audits, reporting, measurement, campaign optimization, bids, budgets, ads and client history. Each gateway offers the same guide. A connected assistant can request the matching workflow and a blank template without reading any accounts. Optional project installation supports local skill discovery.
+
+**Connector-first rule.** For live account work the assistant should use only the authorized Google connectors. When access is missing, it should explain the gap and finish supported work without switching to a browser or an unrelated tool. The assistant's host controls what other tools are technically available.
+
 ## Share this project with an AI assistant
 
 Choose a language and use the copy button on the code block. Paste the entire message into an AI assistant with access to your computer.
@@ -19,6 +25,8 @@ https://github.com/DenK0-UA/ppc-monitor-mcp
 Встанови потрібні залежності та проведи мене через майстер node setup.js.
 Допоможи пройти авторизацію Google, вибрати акаунти й підключити конектори до мого ШІ.
 Секрети я введу локально. Не проси надсилати їх у чат.
+Для рекламних задач використовуй відповідний PPC-скіл і лише підключені конектори.
+Не переходь у браузер чи інші інструменти, якщо бракує доступу. Скажи, чого не вдалося перевірити.
 Залиш доступ до Google лише для читання. Розклад увімкни тільки на моє прохання.
 Запусти node doctor.js, а після мого вибору клієнта — node doctor.js --live з його назвою профілю.
 Поясни, що вдалося перевірити та що ще потребує моєї участі.
@@ -35,6 +43,8 @@ Identify my OS, check existing settings and run the offline tests.
 Install the required dependencies and guide me through node setup.js.
 Help me authorize Google, select accounts and connect the servers to my AI assistant.
 I will enter secrets locally. Never ask me to send them in chat.
+For PPC work use the relevant skill and only the connected Google tools.
+If blocked, state the gap without switching to a browser or an unrelated tool.
 Keep Google access read-only and leave scheduling off unless I request it.
 Run node doctor.js, then node doctor.js --live with the client slug I select.
 Tell me what you verified and which steps still need my input.
@@ -64,6 +74,7 @@ node setup.js
 | `node setup.js --install` | Install isolated Ads and GA4 dependencies and remember their paths |
 | `node setup.js --login` | Start an interactive Google login using a private gcloud profile |
 | `node setup.js --discover` | Choose a client using Google reads and confirm before saving |
+| `node setup.js --skills codex /absolute/project` | Link the bundled skills into a private project. Use claude for Claude Code |
 | `node setup.js --hosts` | Generate local JSON and TOML snippets without changing the host |
 
 The guided flow targets native combined reports. For Docker use the container instructions after preparing credentials on the host. For individual connectors and existing installations use the manual setup below.

@@ -49,12 +49,17 @@ function login(){
 async function main(){
  process.umask(0o077);
  const mode=process.argv[2];
+ if(mode==="--skills"){
+   const count=require("./plugin/server/skill-links").install(process.argv[3],process.argv[4]);
+   console.log("New project skill links:",count);
+   return;
+ }
  fs.mkdirSync(configDir,{recursive:true,mode:0o700});
  console.log("Private config:",configDir);
  if(mode==="--install")return install();
  if(mode==="--login")return login();
  if(mode==="--hosts")return hosts();
- if(mode && mode!=="--discover")throw Error("Options: --install, --login, --hosts, --discover");
+ if(mode && mode!=="--discover")throw Error("Options: --install, --login, --hosts, --discover, --skills");
  if(!process.stdin.isTTY)throw Error("Use an interactive terminal for the wizard.");
  const ui=require("node:readline/promises").createInterface({input:process.stdin,output:process.stdout});
  const ask=async q=>(await ui.question(q+" ")).trim();
@@ -84,6 +89,7 @@ async function main(){
    save("settings.json",settings);
    hosts();
    console.log("Generated mcp.generated.json and codex.generated.toml. See docs/hosts.md.");
+   console.log("PPC skills are available through the gateways. Project links are optional. See docs/skills.md.");
    if(await yes("Start a new private Google OAuth login with desktop-client.json?"))login();
    console.log("Provide the Ads token locally via ads-token, environment or macOS Keychain. Never paste it into this wizard.");
    if(!await yes("List available Google accounts now using read-only requests?"))return;

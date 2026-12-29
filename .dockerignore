@@ -7,3 +7,8 @@
 !schedule.js
 !setup.js
 !doctor.js
+!skills/
+!skills/ppc-*/
+!skills/ppc-*/SKILL.md
+!templates/
+!templates/*.md

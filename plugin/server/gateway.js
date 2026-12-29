@@ -30,6 +30,8 @@ const definitions = [
 
 function start(service, command, args, dependencies = {}) {
   if (!Object.prototype.hasOwnProperty.call(READ_TOOLS, service) || !command) throw new Error("Usage: gateway.js ads|analytics|merchant COMMAND [ARGS...]");
+  const playbook = require("./playbook");
+  const guide = playbook.guide(service);
   const prefix = `${service}_`;
   const send = msg => process.stdout.write(JSON.stringify(msg) + "\n");
   const reply = (id, result) => send({ jsonrpc: "2.0", id, result });
@@ -127,6 +129,7 @@ function start(service, command, args, dependencies = {}) {
     return reads.run(key([report,name,args]),ttl,fn,fresh);
   }
   async function call(name, a, requestId) {
+    if(name===guide.tool.name)return text(guide.read(a));
     const tool=local.find(t=>t.name===name);
     if(tool){
       if(name.startsWith("ppc_")){
@@ -212,20 +215,20 @@ function start(service, command, args, dependencies = {}) {
         protocol = versions.includes(r.params?.protocolVersion) ? r.params.protocolVersion : "2025-06-18";
         capability = r.params?.capabilities?.elicitation || null; initialized = true;
         return reply(r.id, { protocolVersion: protocol, capabilities: { tools: {} }, serverInfo: { name: `google-${service}-approved`, version: "0.6.0" },
-          instructions: "Reading is allowed. For EVERY remote change: prepare exact requests, explain the account, resources, old/new values and consequences in chat, then call apply_change to present the single confirmation. Do not require a separate yes/no chat reply. Execution occurs only after the user accepts the confirmation. Never click, automate or forge confirmation. Never bypass the gateway with HTTP, shell, browser or direct dependency calls. API access, billing, delete and batch operations are also changes. The instruction to enable write capabilities is not consent to change accounts." });
+          instructions: playbook.instructions + " For complex PPC work use " + guide.tool.name + " for guidance. Reading is allowed. For EVERY remote change: prepare exact requests, explain the account, resources, old/new values and consequences in chat, then call apply_change to present the single confirmation. Do not require a separate yes/no chat reply. Execution occurs only after the user accepts the confirmation. Never click, automate or forge confirmation. Never bypass the gateway with HTTP, shell, browser or direct dependency calls. API access, billing, delete and batch operations are also changes. The instruction to enable write capabilities is not consent to change accounts." });
       }
       if (r.method === "ping") return reply(r.id, {});
       if (!initialized) throw new Error("Initialize first");
       if (r.method === "tools/list") {
         try { await initChild(); } catch { /* Catalog tools remain available; report absent legacy reads honestly. */ }
-        return reply(r.id, { tools: [...childTools, ...extraTools,...local] });
+        return reply(r.id, { tools: [...childTools, ...extraTools,...local,guide.tool] });
       }
       if (r.method === "tools/call") {
         if (typeof r.params?.name !== "string") throw new Error("Missing tool name");
         return reply(r.id, await call(r.params.name, r.params.arguments || {}, r.id));
       }
       return error(r.id, "Method not found", -32601);
-    } catch (e) { reply(r.id, { isError: true, content: [{ type: "text", text: e.message }] }); }
+    } catch (e) { reply(r.id, { isError: true, content: [{ type: "text", text: e.message + " Use only supported connector operations. Report unavailable data instead of switching tools." }] }); }
     finally { clientRequests.delete(r.id); }
   });
   const close = () => {

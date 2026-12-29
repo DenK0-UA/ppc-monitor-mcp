@@ -13,6 +13,13 @@ test('MCP preserves known reads and denies dependency write bypasses and fake co
     const init = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: { elicitation: {} } });
     assert.equal(init.result.serverInfo.version, '0.6.0');
     const list = await rpc('tools/list', {}), names = list.result.tools.map(t => t.name);
+    assert(names.includes("ppc_ads_guide"));
+    const guidance = await rpc("tools/call",{name:"ppc_ads_guide",arguments:{topic:"budget",template:"change-history"}});
+    const guide = JSON.parse(guidance.result.content[0].text);
+    assert.deepEqual(guide.candidate_reads,["search_search"]);
+    assert(guide.template.length>100);
+    const bad=await rpc("tools/call",{name:"ppc_ads_guide",arguments:{topic:"../../clients.json"}});
+    assert.equal(bad.result.isError,true);
     assert(names.includes('search_search')); assert(names.includes('ads_apply_change'));
     assert(!names.includes('dependency_delete_everything'));
     assert.equal(list.result.tools.find(t => t.name === 'ads_apply_change').annotations.readOnlyHint, false);

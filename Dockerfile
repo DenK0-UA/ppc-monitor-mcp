@@ -6,6 +6,8 @@ RUN uv tool install --python /usr/bin/python3 analytics-mcp==0.7.0 && \
     uv tool install --python /usr/bin/python3 git+https://github.com/googleads/google-ads-mcp.git@ebca788d2bd842b4958570b9b95ff665cd10006a
 WORKDIR /app
 COPY plugin/server/ plugin/server/
+COPY skills/ skills/
+COPY templates/ templates/
 COPY tests/ tests/
 COPY schedule.js setup.js doctor.js ./
 ENV PPC_CONFIG_DIR=/config PPC_DATA_DIR=/data/state PPC_REPORTS_DIR=/data/reports GOOGLE_APPLICATION_CREDENTIALS=/config/adc.json TZ=Europe/Kyiv
