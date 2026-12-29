@@ -1,0 +1,14 @@
+.env*
+*.json
+!clients.example.json
+!mcp.example.json
+*.jsonl
+*.csv
+*.log
+*.pem
+*.key
+*.plist
+.DS_Store
+node_modules/
+reports/
+*.zip

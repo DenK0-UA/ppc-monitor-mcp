@@ -1,0 +1,8 @@
+{
+  "demo": {
+    "status": "one-time",
+    "ads_id": "ADS_CUSTOMER_ID",
+    "property_id": "GA4_PROPERTY_ID",
+    "account_id": "MERCHANT_ACCOUNT_ID"
+  }
+}
