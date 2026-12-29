@@ -1,27 +1,60 @@
 # PPC Monitor MCP
 
-An independent cross-platform toolkit for Google Ads, GA4 and Merchant Center. Run local MCP servers from a compatible desktop client or schedule a daily report on macOS, Windows, Linux or Docker. The monitor runs without an LLM. Reports and confirmation prompts are in Ukrainian.
+Check Google Ads, Google Analytics 4 (GA4) and Merchant Center from an AI assistant, or generate a daily report without running an AI model. The toolkit runs on macOS, Windows, Linux and Docker. It is an independent community project.
 
-## What it does
+**Before you start:** reports and confirmation prompts are in Ukrainian. Daily reports use the previous seven complete calendar days in Kyiv. Product checks default to Shopping ads in Ukraine. The automatic monitor reads Google data and writes local files. It sends no alerts.
 
-* Compare two periods, flag changes of at least 30%, inspect a closed purchase funnel, check missing events and possible duplicate transactions, and batch GA4 reports.
-* Inspect Shopping status by country, feed processing, missing attributes, price benchmarks and items without recorded ad impressions. Compare local snapshots over time.
-* Match Shopping spend to Merchant offers and GA4 item revenue by exact ID. Language variants share spend. Session item revenue and attributed GA4 revenue use different scopes. Review unmatched IDs and reporting delays before acting.
-* Export tables as CSV, request fresh data, or inspect cache statistics. Reports default to seven complete days in Kyiv and Shopping in Ukraine.
-* The automated monitor only reads Google data. Interactive changes require an explicit local opt-in and a separate human confirmation for each plan. Writes are never automatically retried.
+## Share this project with an AI assistant
+
+Copy this message into a chat with an assistant that can read GitHub repositories.
+
+> Please review https://github.com/DenK0-UA/ppc-monitor-mcp and read its README.md and AGENTS.md. Explain in my language what it can do for my accounts and what access it needs. Help me choose between interactive questions, one report and daily monitoring. First check what is already installed if you have access to my computer. Start with an offline test. Keep Google access read-only, leave scheduling off until I request it and guide me through entering credentials locally. Tell me what you actually verified.
+
+[Instructions for AI assistants](AGENTS.md) · [Native setup](#setup) · [Docker](#docker) · [Connect an MCP host](#interactive-mcp)
+
+A chat assistant that can only read links can explain the setup. Running commands requires access to your computer. For interactive queries your host must support local MCP servers over standard input and output.
+
+## Choose a workflow
+
+| Goal | What you need |
+| --- | --- |
+| Evaluate the code offline | Node.js and the tests. No Google account required. |
+| Ask an assistant about GA4, Ads or Merchant Center | A compatible MCP host, the relevant launcher and access to that service. |
+| Produce one combined report | Access to all three services and a client with status `one-time`. |
+| Update reports daily | An `active` client and one scheduler per client. |
+
+### What the daily report covers
+
+* **Advertising** — compare Shopping spend with imported Ads cost in GA4, see attributed purchases, revenue, ROAS and matched product IDs.
+* **Merchant Center** — count product statuses and compare today's catalog with the previous snapshot. The first run creates the baseline. Account issues, feed details and sampled changes are available in the JSON output.
+* **Analytics** — compare sessions, users, purchases and revenue against the preceding week. Flag changes of at least 30% or new activity after zero. Check for missing ecommerce events and possible duplicate transactions.
+
+### What you can request separately
+
+Use interactive tools to inspect a closed purchase funnel, review referrals, run custom reports, audit feed attributes, find offers with no reported ad impressions, compare benchmark prices where available or export CSV files.
+
+Ads and GA4 product data are matched by exact offer ID. Multiple language versions share one SKU. Session item revenue and attributed revenue use different scopes. Do not add them together. The combined report requires a direct GA4–Ads link and matching currencies. A missing match alone does not establish that a sale was lost.
 
 ## Setup
 
-Use Node.js 22.14+ and Python 3.11+ with uv, or skip to Docker. The native entry point uses Node directly. The older zsh wrappers remain available on macOS.
+Use Node.js 22.14+ for the offline tests. Native Ads and GA4 launchers also require Python 3.11+ and uv. Alternatively, skip to Docker. The native entry point uses Node directly. The older zsh wrappers remain available on macOS.
 
-Run offline tests from the repository root with `node --test "tests/*.test.js"`. The connectors use two external Python programs. Install them in separate environments:
+From a terminal, clone the repository once and run the offline tests. If you already have a checkout, use its root directory and skip cloning.
+
+```sh
+git clone https://github.com/DenK0-UA/ppc-monitor-mcp.git
+cd ppc-monitor-mcp
+node --test "tests/*.test.js"
+```
+
+The Merchant launcher uses Node directly. For GA4 install the first external tool below. For Ads install the second. Combined reports require both.
 
 ```sh
 uv tool install analytics-mcp==0.7.0
 uv tool install git+https://github.com/googleads/google-ads-mcp.git@ebca788d2bd842b4958570b9b95ff665cd10006a
 ```
 
-Supply your own Google Cloud project with the relevant APIs enabled, Google Ads developer token and authorized-user Application Default Credentials. The connector expects Desktop OAuth ADC at ~/.config/gcloud/application_default_credentials.json on macOS/Linux, %APPDATA%/gcloud/application_default_credentials.json on Windows, or GOOGLE_APPLICATION_CREDENTIALS. For reporting use an identity with read-only account roles and the necessary adwords, analytics.readonly and content scopes. A default Cloud login alone may lack these scopes. Merchant API access and product benchmarks depend on your account permissions.
+Supply your own Google Cloud project with the relevant APIs enabled and authorized-user Application Default Credentials (ADC). Only workflows using Ads require an Ads developer token. The connector expects Desktop OAuth ADC at ~/.config/gcloud/application_default_credentials.json on macOS/Linux, %APPDATA%/gcloud/application_default_credentials.json on Windows, or GOOGLE_APPLICATION_CREDENTIALS. For reporting use an identity with read-only account roles and the necessary adwords, analytics.readonly and content scopes. A default Cloud login alone may lack these scopes. Merchant API access and product benchmarks depend on your account permissions.
 
 Keep credentials and client data outside this checkout. On a new installation:
 
@@ -43,7 +76,7 @@ foreach ($file in "settings","clients") {
 }
 ```
 
-Edit the private copy. Replace placeholders with numeric strings without hyphens. Use a separate lowercase slug per client. Status **active** allows daily and manual runs, **one-time** allows manual runs only, and **archived** disables collection.
+For the monitor, edit the private clients.json copy. Replace the three IDs with numeric strings without hyphens. Use the advertiser account for ads_id, the GA4 property for property_id and the Merchant account for account_id. For individual MCP tools you can skip clients.json. The status only controls the monitor. Use a separate lowercase slug per client. Status **active** allows daily and manual runs, **one-time** allows manual runs only, and **archived** disables collection.
 
 Set GOOGLE_PROJECT_ID in settings.json. For a manager, replace direct mode with mcc and set GOOGLE_ADS_LOGIN_CUSTOMER_ID to a ten-digit string. Supply the Ads developer token using GOOGLE_ADS_DEVELOPER_TOKEN or a single-line file named ads-token in the private config directory. Restrict read access to your account. The macOS launcher also checks Keychain service codex.google-ads.developer-token. Only legacy shell launchers source env.zsh.
 
@@ -58,7 +91,7 @@ node schedule.js demo --preview
 node schedule.js demo --schedule-only
 ```
 
-Without --schedule-only the task also starts immediately. All schedulers target 13:00 local time. Use a single scheduler per client. Set status to archived to stop collection. Re-register after moving the checkout or Node executable.
+Without --schedule-only the task also starts immediately. All schedulers target 13:00 local time. Use a single scheduler per client. Set status to archived to skip future scheduled collection. This leaves the task registered and does not revoke access through interactive MCP tools. Re-register after moving the checkout or Node executable.
 
 | Platform | Scheduler | Check |
 | --- | --- | --- |
@@ -79,16 +112,37 @@ docker compose run --rm monitor --test "tests/*.test.js"
 docker compose run --rm monitor plugin/server/monitor.js demo
 # For an active client, schedule the next 13:00
 docker compose up -d
-docker compose cp monitor:/data/reports ./reports
-docker compose down
+docker compose cp monitor:/data/reports ../ppc-reports
+# To stop the scheduled container later, run docker compose down
 ```
 
 The named volume retains /data/state and /data/reports. While stopped the container misses scheduled runs. For interactive stdio use `docker compose run --rm -T monitor plugin/server/platform.js merchant` from this checkout. Replace merchant with analytics or ads as needed. Keep the default read-only mode in unattended containers.
 
 ## Interactive MCP
 
-Copy the entries in mcp.example.json into your host's settings and replace the absolute paths. Ensure Node is on the host PATH. Try ga4_compare_periods with property_id or gmc_health_check with account_id. For ga4_ads_reconciliation supply all three IDs. Check truncated and previewLimited before interpreting totals.
+Merge the needed entries from [mcp.example.json](mcp.example.json) into your host's settings. Replace each example path with the absolute path to plugin/server/platform.js. If Node is missing from the host PATH, set command to its full executable path. Reload the host and check tool discovery.
+
+| Example question | Tool | Required inputs |
+| --- | --- | --- |
+| What changed from last week? | `ga4_compare_periods` | `property_id` |
+| Where do shoppers leave checkout? | `ga4_ecommerce_funnel` | `property_id` |
+| Did my feeds finish processing? | `gmc_data_sources_health` | `account_id` |
+| Which offers are disapproved in my country? | `gmc_disapproved_products` | `account_id`, optional `country` |
+| Which product IDs match across services? | `ga4_ads_reconciliation` | `property_id`, `ads_id`, `account_id` |
+
+Check `truncated` for incomplete API results and `previewLimited` for shortened output. A missing event can mean low volume. Missing optional feed attributes do not imply disapproval.
+
+### Optional interactive changes
 
 The gateway uses Google Discovery for generic API calls. To allow interactive writes, explicitly export PPC_ALLOW_WRITES=1 in your trusted launcher environment. Review the exact account, operation and payload before approving. Windows, Linux and Docker require an MCP host with form elicitation. Without it approval fails closed. macOS also supports a native dialog. A failed batch can partially commit. Read back affected resources before trying again.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Tools are missing | Confirm the host can start Node and find the configured executable. Reload the MCP host. |
+| A Google request fails | Check the selected account, API access, role and OAuth scopes locally. Keep credentials private. |
+| A report exists but looks incomplete | Check the timestamp and errors in `<PPC_DATA_DIR>/<slug>/latest.json`. A partial report can exist after an error. |
+| A scheduled report is absent | Check client status, the scheduler, the user session and paths available outside your terminal. Docker must stay running. |
 
 This community project is unaffiliated with Google. No Google account or credentials are bundled.

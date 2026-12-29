@@ -50,3 +50,14 @@ test("funnel duplicate headers are aligned to values",async()=>{
  const r=await ga4("ecommerce_funnel",{property_id:"1"},async()=>({funnelTable:{metricHeaders:[{name:"users"},{name:"users"}],rows:[{metricValues:[{value:"10"}]}]}}));
  assert.deepEqual(r.tables[0].columns,["users"]);assert.equal(r.tables[0].total,1);
 });
+test("all report tools describe scope, defaults and local side effects",()=>{
+ const list=["analytics","merchant"].flatMap(tools).filter(t=>!t.name.startsWith("ppc_"));
+ assert.equal(list.length,18);
+ const descriptions=new Map(list.map(t=>[t.name,t.description]));
+ for(const [name,text] of descriptions){
+  assert.ok(!text.includes("undefined")&&text.length>80,name);
+  assert.equal(text.includes("YYYY-MM-DD"),name.startsWith("ga4_")||name==="gmc_zero_impressions",name);
+ }
+ assert.match(descriptions.get("gmc_product_changes"),/replaces today's local snapshot/);
+ assert.match(descriptions.get("ga4_ads_reconciliation"),/direct GA4/);
+});
