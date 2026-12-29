@@ -4,3 +4,4 @@
 !plugin/server/*.js
 !tests/
 !tests/*.js
+!schedule.js

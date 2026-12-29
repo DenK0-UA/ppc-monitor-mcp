@@ -13,3 +13,6 @@ node_modules/
 reports/
 *.zip
 !settings.example.json
+
+ads-token
+env.zsh
