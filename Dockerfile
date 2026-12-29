@@ -8,6 +8,7 @@ WORKDIR /app
 COPY plugin/server/ plugin/server/
 COPY skills/ skills/
 COPY templates/ templates/
+COPY docs/commands.md docs/commands.md
 COPY tests/ tests/
 COPY schedule.js setup.js doctor.js ./
 ENV PPC_CONFIG_DIR=/config PPC_DATA_DIR=/data/state PPC_REPORTS_DIR=/data/reports GOOGLE_APPLICATION_CREDENTIALS=/config/adc.json TZ=Europe/Kyiv

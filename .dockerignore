@@ -12,3 +12,5 @@
 !skills/ppc-*/SKILL.md
 !templates/
 !templates/*.md
+!docs/
+!docs/commands.md

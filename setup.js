@@ -49,6 +49,10 @@ function login(){
 async function main(){
  process.umask(0o077);
  const mode=process.argv[2];
+ if(mode==="--help"||mode==="-h"){
+   process.stdout.write(fs.readFileSync(path.join(__dirname,"docs","commands.md"),"utf8"));
+   return;
+ }
  if(mode==="--skills"){
    const count=require("./plugin/server/skill-links").install(process.argv[3],process.argv[4]);
    console.log("New project skill links:",count);

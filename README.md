@@ -4,6 +4,10 @@ Check Google Ads, Google Analytics 4 (GA4) and Merchant Center from an AI assist
 
 **Before you start:** reports and confirmation prompts are in Ukrainian. Daily reports use the previous seven complete calendar days in Kyiv. Product checks default to Shopping ads in Ukraine. The automatic monitor reads Google data and writes local files. It sends no alerts.
 
+[Commands and 15 example requests](docs/commands.md) · [Copy a setup prompt](#share-this-project-with-an-ai-assistant) · [Connect your assistant](docs/hosts.md)
+
+Run `node setup.js --help` for the command reference without starting setup. This repository currently requires GitHub access. A shared URL alone does not grant access to your assistant.
+
 ## PPC specialist skills
 
 [15 PPC workflows](docs/skills.md) cover audits, reporting, measurement, campaign optimization, bids, budgets, ads and client history. Each gateway offers the same guide. A connected assistant can request the matching workflow and a blank template without reading any accounts. Optional project installation supports local skill discovery.

@@ -47,3 +47,12 @@ test("discovery verifies all three services and closes them",async()=>{
  assert.deepEqual(r.ids,{ads_id:"2",property_id:"1",account_id:"3"});
  assert.deepEqual(closed,["analytics","ads","merchant"]);
 });
+test("help is offline and leaves a fresh profile untouched",()=>{
+  const target=path.join(base,"no-settings");
+  for(const flag of ["-h","--help"]){
+    const result=cli("setup.js",[flag],{PPC_CONFIG_DIR:target});
+    assert.equal(result.status,0,result.stderr);
+    assert.equal(result.stdout,fs.readFileSync(path.join(__dirname,"../docs/commands.md"),"utf8"));
+    assert(!fs.existsSync(target));
+  }
+});
