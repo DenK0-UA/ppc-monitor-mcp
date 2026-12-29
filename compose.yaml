@@ -1,0 +1,18 @@
+services:
+  monitor:
+    build: .
+    command: ["plugin/server/daily.js", "${PPC_CLIENT:-demo}"]
+    environment:
+      TZ: "${TZ:-Europe/Kyiv}"
+    volumes:
+      - type: bind
+        source: "${PPC_CONFIG_DIR:?Set PPC_CONFIG_DIR to your private config directory}"
+        target: /config
+        read_only: true
+        bind:
+          create_host_path: false
+      - reports:/data
+    init: true
+    restart: unless-stopped
+volumes:
+  reports:
