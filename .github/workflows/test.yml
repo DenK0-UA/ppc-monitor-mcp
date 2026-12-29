@@ -1,5 +1,14 @@
 name: Platform tests
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: macOS runner architecture
+        type: choice
+        default: macos-15-intel
+        options: [macos-15-intel, macos-latest]
 permissions:
   contents: read
 jobs:
@@ -7,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        os: ["${{ inputs.macos || 'macos-15-intel' }}", windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

@@ -6,9 +6,39 @@ Check Google Ads, Google Analytics 4 (GA4) and Merchant Center from an AI assist
 
 ## Share this project with an AI assistant
 
-Copy this message into a chat with an assistant that can read GitHub repositories.
+Choose a language and use the copy button on the code block. Paste the entire message into an AI assistant with access to your computer.
 
-> Please review https://github.com/DenK0-UA/ppc-monitor-mcp and read its README.md and AGENTS.md. Explain in my language what it can do for my accounts and what access it needs. Help me choose between interactive questions, one report and daily monitoring. First check what is already installed if you have access to my computer. Start with an offline test. Keep Google access read-only, leave scheduling off until I request it and guide me through entering credentials locally. Tell me what you actually verified.
+### Українською
+
+```text
+Встанови й налаштуй мені цей проєкт:
+https://github.com/DenK0-UA/ppc-monitor-mcp
+
+Прочитай README.md та AGENTS.md. Спілкуйся зі мною українською.
+Визнач мою операційну систему, перевір наявні налаштування й запусти офлайн-тести.
+Встанови потрібні залежності та проведи мене через майстер node setup.js.
+Допоможи пройти авторизацію Google, вибрати акаунти й підключити конектори до мого ШІ.
+Секрети я введу локально. Не проси надсилати їх у чат.
+Залиш доступ до Google лише для читання. Розклад увімкни тільки на моє прохання.
+Запусти node doctor.js, а після мого вибору клієнта — node doctor.js --live з його назвою профілю.
+Поясни, що вдалося перевірити та що ще потребує моєї участі.
+```
+
+### English
+
+```text
+Install and configure this project for me:
+https://github.com/DenK0-UA/ppc-monitor-mcp
+
+Read README.md and AGENTS.md. Reply in my language.
+Identify my OS, check existing settings and run the offline tests.
+Install the required dependencies and guide me through node setup.js.
+Help me authorize Google, select accounts and connect the servers to my AI assistant.
+I will enter secrets locally. Never ask me to send them in chat.
+Keep Google access read-only and leave scheduling off unless I request it.
+Run node doctor.js, then node doctor.js --live with the client slug I select.
+Tell me what you verified and which steps still need my input.
+```
 
 [Instructions for AI assistants](AGENTS.md) · [Native setup](#setup) · [Docker](#docker) · [Connect an MCP host](#interactive-mcp)
 
